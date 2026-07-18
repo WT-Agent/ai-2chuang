@@ -1,6 +1,3 @@
-# WT-Agent AI Copywriting Re-creation
-
-## Project Introduction
 
 <div align="center">
 
@@ -10,12 +7,12 @@
 
 [Screenshot or GIF if available]
 
-[Vue3] · [TypeScript] · [Vite] · [Node.js] · [MIT License]
+[Vue3]   [TypeScript]   [Vite]   [Node.js]   [MIT License]
 
 [![GitHub stars](https://img.shields.io/github/stars/WT-Agent/ai-2chuang?style=social)](https://github.com/WT-Agent/ai-2chuang)
 [![GitHub license](https://img.shields.io/github/license/WT-Agent/ai-2chuang)](https://github.com/WT-Agent/ai-2chuang/blob/main/LICENSE)
 
-[🚀 Live Demo](#-live-demo) · [📖 Quick Start](#-quick-start) · [💬 Contribute](#-contribute) · [☕ Support Us](#-support-us)
+[🚀 Live Demo](#-live-demo)   [📖 Quick Start](#-quick-start)   [💬 Contribute](#-contribute)   [�?Support Us](#-support-us)
 
 </div>
 

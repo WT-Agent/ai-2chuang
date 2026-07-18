@@ -1,17 +1,5 @@
 <template>
   <div class="app-container">
-    <!-- 右上角常驻分享按钮 -->
-    <button class="floating-share-btn" @click="showShareGuide = true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="share-icon">
-        <circle cx="18" cy="5" r="3"></circle>
-        <circle cx="6" cy="12" r="3"></circle>
-        <circle cx="18" cy="19" r="3"></circle>
-        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-      </svg>
-      <span>分享</span>
-    </button>
-
     <header>
       <h1>{{ appTitle }}</h1>
       <p>智能 AI 体验引擎 · 开启创作灵感</p>
@@ -26,7 +14,7 @@
         <label class="selector-label">输入您要生成的内容或要求</label>
         <textarea 
           v-model="userInput" 
-          placeholder="请输入需要进行二创修改的原始文案（例如：我是一家烧烤店老板，欢迎大家来尝尝我们的新品）..."
+          placeholder="比如：帮我写一段表达工作辛苦但充满希望的总结..."
         ></textarea>
       </div>
 
@@ -59,34 +47,87 @@
       </div>
     </main>
 
-    <!-- 生成结果卡片 -->
-    <section v-if="result || loading" class="glass-card">
-      <div class="result-header">
-        <span class="result-title">生成结果</span>
-        <div class="button-actions">
-        <button v-if="result && !isImageProject" class="icon-btn" @click="copyText">
-          {{ copied ? '已复制' : '复制文案' }}
+    <!-- 生成结果卡片 / 历史记录视图 -->
+    <section class="glass-card">
+      <div class="card-tabs">
+        <button class="tab-btn" :class="{ active: !showHistory }" @click="showHistory = false">
+          二创生成
         </button>
-        <button v-if="result" class="icon-btn" @click="showShareGuide = true">
-          分享朋友圈
+        <button class="tab-btn" :class="{ active: showHistory }" @click="showHistory = true">
+          历史记录 ({{ historyList.length }})
         </button>
-        <a v-if="result && isImageProject" :href="result" target="_blank" download class="icon-btn" style="text-decoration: none;">
-          查看原图
-        </a>
-      </div>
       </div>
 
-      <!-- 加载中骨架屏 -->
-      <div v-if="loading" class="skeleton">
-        <div class="skeleton-line" style="width: 80%"></div>
-        <div class="skeleton-line" style="width: 95%"></div>
-        <div class="skeleton-line" style="width: 60%"></div>
+      <div v-if="showHistory" class="history-view">
+        <div class="history-header">
+          <span>本地生成记录列表</span>
+          <button v-if="historyList.length > 0" class="clear-all-btn" @click="clearAllHistory">清空全部</button>
+        </div>
+
+        <div v-if="historyList.length === 0" class="empty-state">
+          <p>暂无历史生成记录</p>
+        </div>
+
+        <div v-else class="history-grid">
+          <div v-for="item in historyList" :key="item.id" class="history-card">
+            <div class="h-card-header">
+              <span class="h-card-style">{{ item.styleLabel }}</span>
+              <span class="h-card-time">{{ item.timestamp }}</span>
+            </div>
+            
+            <div class="h-card-body">
+              <p class="h-card-input"><strong>原文：</strong>{{ item.input }}</p>
+              <div v-if="item.isImage" class="h-card-preview-img-wrapper">
+                <img :src="item.output" alt="Preview" class="h-card-preview-img" />
+              </div>
+              <p v-else class="h-card-excerpt"><strong>生成：</strong>{{ item.output }}</p>
+            </div>
+
+            <div class="h-card-actions">
+              <button class="h-action-btn load-btn" @click="selectHistoryItem(item)">
+                加载详情
+              </button>
+              <button class="h-action-btn delete-btn" @click="deleteHistoryRecord(item.id)">
+                删除
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- 渲染结果 -->
-      <div v-else-if="result">
-        <img v-if="isImageProject" :src="result" alt="Generated visual" class="image-output" />
-        <div v-else class="output-content">{{ result }}</div>
+      <div v-else>
+        <!-- 加载中骨架屏 -->
+        <div v-if="loading" class="skeleton">
+          <div class="skeleton-line" style="width: 80%"></div>
+          <div class="skeleton-line" style="width: 95%"></div>
+          <div class="skeleton-line" style="width: 60%"></div>
+        </div>
+
+        <!-- 渲染结果 -->
+        <div v-else-if="result">
+          <div class="result-header">
+            <span class="result-title">生成结果</span>
+            <div class="button-actions">
+              <button v-if="result && !isImageProject" class="icon-btn" @click="copyText">
+                {{ copied ? '已复制' : '复制文案' }}
+              </button>
+              <button v-if="result" class="icon-btn" @click="showShareGuide = true">
+                分享朋友圈
+              </button>
+              <a v-if="result && isImageProject" :href="result" target="_blank" download class="icon-btn" style="text-decoration: none;">
+                查看原图
+              </a>
+            </div>
+          </div>
+          <img v-if="isImageProject" :src="result" alt="Generated visual" class="image-output" />
+          <div v-else class="output-content">{{ result }}</div>
+        </div>
+
+        <div v-else class="empty-result-state">
+          <p style="color: var(--text-secondary); text-align: center; padding: 2rem 0; font-size: 0.9rem; margin: 0;">
+            请在上方输入文案并选择风格，然后点击一键生成获取结果。
+          </p>
+        </div>
       </div>
     </section>
 
@@ -123,21 +164,12 @@
 
     <!-- 联系我们弹窗 -->
     <div v-if="showContact" class="modal-overlay" @click.self="showContact = false">
-      <div class="modal-content" style="max-width: 420px;">
+      <div class="modal-content">
         <h3>Contact Us</h3>
         <div class="modal-text-content">
-          <p>如果您在使用过程中遇到任何问题，或有合作意向，可以通过微信或钉钉联系我们：</p>
-          <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
-            <div style="text-align: center;">
-              <img :src="weixinImg" alt="微信二维码" style="width: 130px; height: 130px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);" />
-              <div style="font-size: 0.75rem; margin-top: 0.25rem; color: var(--text-secondary);">微信</div>
-            </div>
-            <div style="text-align: center;">
-              <img :src="dingtalkImg" alt="钉钉二维码" style="width: 130px; height: 130px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);" />
-              <div style="font-size: 0.75rem; margin-top: 0.25rem; color: var(--text-secondary);">钉钉</div>
-            </div>
-          </div>
-          
+          <p>如果您在使用过程中遇到任何问题，或有合作意向，可以通过以下方式联系我们：</p>
+          <p>微信公众号/联系文案: <span style="color: var(--primary-color); font-weight: bold;">{{ wechatId }}</span></p>
+          <p>支持反馈邮箱: <span style="color: var(--primary-color);">support@example.com</span></p>
         </div>
         <button class="modal-btn" @click="showContact = false">关闭</button>
       </div>
@@ -149,26 +181,14 @@
       :wechat-id="wechatId"
       @unlocked="handleUnlocked"
     />
-
-    <!-- 分享引导浮层 -->
-    <div v-if="showShareGuide" class="share-guide-overlay" @click="handleShareClose">
-      <div class="share-guide-arrow">↗</div>
-      <div class="share-guide-content">
-        <p>点击右上角菜单 <strong>•••</strong></p>
-        <p>选择 <strong>「分享到朋友圈」</strong></p>
-        <p class="share-guide-sub">让好友一起体验智能二创的魅力</p>
-      </div>
-    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import UserTicker from './components/UserTicker.vue';
 import FissionModal from './components/FissionModal.vue';
 import appConfig from './config.json';
-import weixinImg from '../asset/weixin.png';
-import dingtalkImg from '../asset/dingtalk.png';
 
 // 读取动态配置文件配置
 const appTitle = ref(appConfig.title || 'AI微应用');
@@ -176,7 +196,7 @@ const wechatId = ref(appConfig.wechatId || 'ai_wuxian_xyz');
 const promptTopic = ref(appConfig.promptTopic || '');
 
 const userInput = ref('');
-const loading = ref(ref(false).value);
+const loading = ref(false);
 const errorMsg = ref('');
 const result = ref('');
 const copied = ref(false);
@@ -186,10 +206,17 @@ const showTerms = ref(false);
 const showContact = ref(false);
 const showShareGuide = ref(false);
 
-const handleShareClose = () => {
-  showShareGuide.value = false;
-  localStorage.setItem('shared_fission', 'true');
-};
+interface HistoryItem {
+  id: string;
+  timestamp: string;
+  input: string;
+  output: string;
+  styleLabel: string;
+  isImage: boolean;
+}
+
+const historyList = ref<HistoryItem[]>([]);
+const showHistory = ref(false);
 
 // 判断当前项目是文本类还是图像/多模态类
 const isImageProject = computed(() => {
@@ -216,6 +243,57 @@ const styleOptions = computed(() => {
 });
 
 const activeStyle = ref(styleOptions.value[0].value);
+
+const loadHistory = () => {
+  try {
+    const raw = localStorage.getItem('2chuang_history_records');
+    historyList.value = raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    historyList.value = [];
+  }
+};
+
+const saveHistory = () => {
+  localStorage.setItem('2chuang_history_records', JSON.stringify(historyList.value));
+};
+
+const addHistoryRecord = (input: string, output: string, styleVal: string) => {
+  const matched = styleOptions.value.find(o => o.value === styleVal);
+  const styleLabel = matched ? matched.label : '二创风格';
+  
+  const newItem: HistoryItem = {
+    id: Date.now().toString(),
+    timestamp: new Date().toLocaleString(),
+    input,
+    output,
+    styleLabel,
+    isImage: isImageProject.value
+  };
+  historyList.value.unshift(newItem);
+  saveHistory();
+};
+
+const deleteHistoryRecord = (id: string) => {
+  historyList.value = historyList.value.filter(item => item.id !== id);
+  saveHistory();
+};
+
+const clearAllHistory = () => {
+  if (confirm('确认清空所有历史生成记录吗？此操作不可恢复。')) {
+    historyList.value = [];
+    saveHistory();
+  }
+};
+
+const selectHistoryItem = (item: HistoryItem) => {
+  userInput.value = item.input;
+  result.value = item.output;
+  showHistory.value = false;
+};
+
+onMounted(() => {
+  loadHistory();
+});
 
 // 判断是否达到免费次数上限
 const isLimitReached = computed(() => {
@@ -258,6 +336,9 @@ const handleGenerate = async () => {
     } else {
       result.value = data.result;
       
+      // 自动加入历史记录
+      addHistoryRecord(userInput.value, data.result, activeStyle.value);
+      
       // 累加免费次数
       const currentUses = parseInt(localStorage.getItem('free_uses') || '0', 10);
       localStorage.setItem('free_uses', (currentUses + 1).toString());
@@ -286,89 +367,3 @@ const copyText = async () => {
   }
 };
 </script>
-
-<style scoped>
-/* 分享引导浮层 */
-.share-guide-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(17, 14, 36, 0.9);
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  padding: 2rem;
-  box-sizing: border-box;
-  color: #fff;
-  cursor: pointer;
-}
-
-.share-guide-arrow {
-  font-size: 3rem;
-  color: var(--primary-color);
-  animation: bounce 1s infinite alternate;
-  margin-right: 1.5rem;
-}
-
-.share-guide-content {
-  text-align: center;
-  width: 100%;
-  margin-top: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.share-guide-content p {
-  font-size: 1.2rem;
-  margin: 0;
-}
-
-.share-guide-sub {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  margin-top: 1rem !important;
-}
-
-@keyframes bounce {
-  from { transform: translateY(0); }
-  to { transform: translateY(-10px); }
-}
-
-/* 右上角常驻分享按钮 */
-.floating-share-btn {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 99;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.5rem 0.8rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  color: var(--text-primary);
-  font-size: 0.8rem;
-  font-weight: 500;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.floating-share-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: var(--primary-color);
-  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.2);
-}
-
-.share-icon {
-  width: 14px;
-  height: 14px;
-}
-</style>
