@@ -394,7 +394,7 @@ textarea:focus {
   font-size: 0.8rem;
   cursor: pointer;
   transition: color 0.2s ease;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .footer-link-btn:hover {
@@ -409,6 +409,9 @@ textarea:focus {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+.modal-scroll-area {
   max-height: 220px;
   overflow-y: auto;
   padding-right: 0.5rem;

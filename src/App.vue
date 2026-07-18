@@ -86,7 +86,7 @@
     <div v-if="showPrivacy" class="modal-overlay" @click.self="showPrivacy = false">
       <div class="modal-content">
         <h3>Privacy Policy</h3>
-        <div class="modal-text-content">
+        <div class="modal-text-content modal-scroll-area">
           <p>我们非常重视您的隐私。您在本应用中输入的所有文本或图像提示词仅用于实时大模型生成，我们不会在服务器端进行永久存储或记录。</p>
           <p>为了记录您的免费额度，本应用会在您的浏览器本地（localStorage）记录试用次数与解锁状态。</p>
         </div>
@@ -98,7 +98,7 @@
     <div v-if="showTerms" class="modal-overlay" @click.self="showTerms = false">
       <div class="modal-content">
         <h3>Terms of Service</h3>
-        <div class="modal-text-content">
+        <div class="modal-text-content modal-scroll-area">
           <p>欢迎使用我们的 AI 微应用服务。使用本应用即代表您同意并承诺遵守当地有关人工智能生成内容（AIGC）的法律法规。</p>
           <p>所有生成结果均由 AI 模型计算产生，本应用不对生成内容的准确性、完整性及合法性承担任何直接或间接法律责任。</p>
         </div>
@@ -122,9 +122,7 @@
               <div style="font-size: 0.75rem; margin-top: 0.25rem; color: var(--text-secondary);">钉钉</div>
             </div>
           </div>
-          <p style="text-align: center; font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem;">
-            微信号/联系文案: <span style="color: var(--primary-color); font-weight: bold;">{{ wechatId }}</span>
-          </p>
+          
         </div>
         <button class="modal-btn" @click="showContact = false">关闭</button>
       </div>
