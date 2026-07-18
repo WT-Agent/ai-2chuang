@@ -165,17 +165,10 @@ const styleOptions = computed(() => {
     ];
   } else {
     return [
-      { label: 'AI写作', value: 'AI写作，一键写文章' },
-      { label: 'AI续写', value: 'AI续写 开头一句话，灵感无限延续' },
-      { label: '关键词写作', value: '关键词写文章，快速写文章' },
-      { label: '文章润色', value: '文章润色，高水准文章' },
-      { label: '标题生成', value: '标题生成，批量标题' },
-      { label: '震惊体标题', value: '震惊体标题，爆文标题助手' },
-      { label: '爆款标题', value: '快速生成爆款标题' },
-      { label: '链接改写', value: '短视频链接改写，链接生成文案' },
-      { label: '知乎回答', value: '知乎-高赞回答1，生成高赞回答' },
-      { label: '短小说创作', value: '短小说创作，AI写小说' },
-      { label: '抖音短剧', value: '抖音短剧生成器，一键生成抖音短剧，翻译成中文' },
+      { label: '高情商说辞', value: '高情商，委婉，有情调' },
+      { label: '互联网黑话', value: '互联网大厂风格，专业，赋能' },
+      { label: '情绪发疯', value: '幽默狂野，戏剧化，发疯文学' },
+      { label: '赛博毒舌', value: '犀利，冰冷，带有高级嘲讽' },
     ];
   }
 });
