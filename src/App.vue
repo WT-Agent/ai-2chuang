@@ -108,12 +108,23 @@
 
     <!-- 联系我们弹窗 -->
     <div v-if="showContact" class="modal-overlay" @click.self="showContact = false">
-      <div class="modal-content">
+      <div class="modal-content" style="max-width: 420px;">
         <h3>Contact Us</h3>
         <div class="modal-text-content">
-          <p>如果您在使用过程中遇到任何问题，或有合作意向，可以通过以下方式联系我们：</p>
-          <p>微信公众号/联系文案: <span style="color: var(--primary-color); font-weight: bold;">{{ wechatId }}</span></p>
-          <p>支持反馈邮箱: <span style="color: var(--primary-color);">support@example.com</span></p>
+          <p>如果您在使用过程中遇到任何问题，或有合作意向，可以通过微信或钉钉联系我们：</p>
+          <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
+            <div style="text-align: center;">
+              <img :src="weixinImg" alt="微信二维码" style="width: 130px; height: 130px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);" />
+              <div style="font-size: 0.75rem; margin-top: 0.25rem; color: var(--text-secondary);">微信</div>
+            </div>
+            <div style="text-align: center;">
+              <img :src="dingtalkImg" alt="钉钉二维码" style="width: 130px; height: 130px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);" />
+              <div style="font-size: 0.75rem; margin-top: 0.25rem; color: var(--text-secondary);">钉钉</div>
+            </div>
+          </div>
+          <p style="text-align: center; font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem;">
+            微信号/联系文案: <span style="color: var(--primary-color); font-weight: bold;">{{ wechatId }}</span>
+          </p>
         </div>
         <button class="modal-btn" @click="showContact = false">关闭</button>
       </div>
@@ -133,6 +144,8 @@ import { ref, computed } from 'vue';
 import UserTicker from './components/UserTicker.vue';
 import FissionModal from './components/FissionModal.vue';
 import appConfig from './config.json';
+import weixinImg from '../asset/weixin.png';
+import dingtalkImg from '../asset/dingtalk.png';
 
 // 读取动态配置文件配置
 const appTitle = ref(appConfig.title || 'AI微应用');

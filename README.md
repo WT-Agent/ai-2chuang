@@ -81,8 +81,14 @@ pnpm build
 
 如果本项目对您有帮助，欢迎请作者喝杯咖啡。您的支持是持续维护与更新的动力。
 
-- 微信支付: [插入微信支付二维码图片链接或占位符]
-- 支付宝: [插入支付宝二维码图片链接或占位符]
+<div align="center">
+
+**微信支付** | **支付宝**
+:---:|:---:
+<img src="./asset/tenpay.png" width="200" alt="微信支付"> | <img src="./asset/alipay.png" width="200" alt="支付宝">
+
+</div>
+
 - Buy Me a Coffee: https://buymeacoffee.com/your_profile
 
 ## 版权与许可
