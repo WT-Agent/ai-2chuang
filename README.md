@@ -1,16 +1,10 @@
-# # 网腾无限AI 文案二创
-
-## 项目介绍
-
 <div align="center">
 
 # [网腾无限AI 文案二创 ]
 
-**[一个让全球顶尖大佬帮你创造文案，基于 Vue 3 + Vite + Vanilla CSS 构建的静态 AI 的产品]**
+**[一个让全球顶尖大佬帮你创造文案的project，基于 Vue 3 + Vite + Vanilla CSS 构建的静态 AI 的产品]**
 
-[如果有的话，放一张极具代表性的项目截图/GIF动图]
-
-[Vue3] · [TypeScript] · [Vite] · [Node.js] · [开源协议如 MIT]
+[Vue3] · [TypeScript] · [Vite] · [Node.js] · [开源协议 MIT]
 
 [![GitHub stars](https://img.shields.io/github/stars/WT-Agent/ai-2chuang?style=social)](https://github.com/WT-Agent/ai-2chuang)
 [![GitHub license](https://img.shields.io/github/license/WT-Agent/ai-2chuang)](https://github.com/WT-Agent/ai-2chuang/blob/main/LICENSE)
@@ -72,10 +66,33 @@ pnpm build
 ```
 打包后生成的 `dist` 目录即为纯静态网页资源，可直接上传部署。
 
+### 6. 部署至 GitHub Pages
+
+由于本项目是纯静态前端应用，您可以将其零成本部署在 GitHub Pages 上：
+
+1. **配置基础路径 (Base Path)**：
+   在打包部署到非根域名（例如 `https://<your-username>.github.io/ai-2chuang/`）时，需确保 `vite.config.ts` 中的 `base` 路径配置正确。在 `vite.config.ts` 中可将 `base` 设定为 `process.env.NODE_ENV === 'production' ? '/ai-2chuang/' : '/'` 或 `./`。
+2. **构建静态文件**：
+   运行以下命令生成打包文件：
+   ```bash
+   pnpm build
+   ```
+   打包产物将输出在 `dist` 目录下。
+3. **推送到分支部署**：
+   将 `dist` 目录下的内容推送到您仓库的 `gh-pages` 分支，或在仓库的 **Settings -> Pages** 中将源分支设置为 `gh-pages`。也可以使用第三方的部署工具（例如 `gh-pages` npm 包）：
+   ```bash
+   # 安装部署工具
+   pnpm add -D gh-pages
+   # 执行部署
+   npx gh-pages -d dist
+   ```
+4. **使用 GitHub Actions 自动部署**（推荐）：
+   在项目根目录创建 `.github/workflows/deploy.yml` 工作流文件，配置在每次向 `main` 分支推送代码时自动构建并部署至 GitHub Pages 分支。
+
 ## 联系方式
 
 - GitHub Issues: [提交反馈](https://github.com/WT-Agent/ai-2chuang/issues)
-- 邮箱: your_email@example.com
+- 邮箱: us@wuxian.xyz
 
 ## 打赏支持
 
@@ -88,8 +105,6 @@ pnpm build
 <img src="./asset/tenpay.png" width="200" alt="微信支付"> | <img src="./asset/alipay.png" width="200" alt="支付宝">
 
 </div>
-
-- Buy Me a Coffee: https://buymeacoffee.com/your_profile
 
 ## 版权与许可
 

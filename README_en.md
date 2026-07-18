@@ -72,6 +72,29 @@ pnpm build
 ```
 The compiled files in `dist` can be uploaded directly to static hosting services.
 
+### 6. Deploy to GitHub Pages
+
+Since this project is a pure static frontend application, you can host it for free on GitHub Pages:
+
+1. **Configure Base Path**:
+   When deploying to a non-root domain (e.g., `https://<your-username>.github.io/ai-2chuang/`), make sure the `base` path in `vite.config.ts` is configured correctly. You can set `base` to `process.env.NODE_ENV === 'production' ? '/ai-2chuang/' : '/'` or `./` in `vite.config.ts`.
+2. **Build Static Files**:
+   Run the following command to generate the production bundle:
+   ```bash
+   pnpm build
+   ```
+   The compiled assets will be output to the `dist` directory.
+3. **Push to Deployment Branch**:
+   Push the contents of the `dist` directory to the `gh-pages` branch of your repository, then go to **Settings -> Pages** in your repository and set the source branch to `gh-pages`. Alternatively, you can use deployment helper tools (e.g., the `gh-pages` npm package):
+   ```bash
+   # Install deployment tool
+   pnpm add -D gh-pages
+   # Execute deployment
+   npx gh-pages -d dist
+   ```
+4. **Automate via GitHub Actions** (Recommended):
+   Create a `.github/workflows/deploy.yml` workflow file in the project root to automatically build and deploy to GitHub Pages on every push to the `main` branch.
+
 ## Contact Us
 
 - GitHub Issues: [Submit Feedback](https://github.com/WT-Agent/ai-2chuang/issues)
