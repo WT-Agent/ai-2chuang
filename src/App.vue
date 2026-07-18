@@ -52,13 +52,16 @@
       <div class="result-header">
         <span class="result-title">生成结果</span>
         <div class="button-actions">
-          <button v-if="result && !isImageProject" class="icon-btn" @click="copyText">
-            {{ copied ? '已复制' : '复制文案' }}
-          </button>
-          <a v-if="result && isImageProject" :href="result" target="_blank" download class="icon-btn" style="text-decoration: none;">
-            查看原图
-          </a>
-        </div>
+        <button v-if="result && !isImageProject" class="icon-btn" @click="copyText">
+          {{ copied ? '已复制' : '复制文案' }}
+        </button>
+        <button v-if="result" class="icon-btn" @click="showShareGuide = true">
+          分享朋友圈
+        </button>
+        <a v-if="result && isImageProject" :href="result" target="_blank" download class="icon-btn" style="text-decoration: none;">
+          查看原图
+        </a>
+      </div>
       </div>
 
       <!-- 加载中骨架屏 -->
@@ -134,6 +137,16 @@
       :wechat-id="wechatId"
       @unlocked="handleUnlocked"
     />
+
+    <!-- 分享引导浮层 -->
+    <div v-if="showShareGuide" class="share-guide-overlay" @click="handleShareClose">
+      <div class="share-guide-arrow">↗</div>
+      <div class="share-guide-content">
+        <p>点击右上角菜单 <strong>•••</strong></p>
+        <p>选择 <strong>「分享到朋友圈」</strong></p>
+        <p class="share-guide-sub">让好友一起体验智能二创的魅力</p>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -159,6 +172,12 @@ const showFission = ref(false);
 const showPrivacy = ref(false);
 const showTerms = ref(false);
 const showContact = ref(false);
+const showShareGuide = ref(false);
+
+const handleShareClose = () => {
+  showShareGuide.value = false;
+  localStorage.setItem('shared_fission', 'true');
+};
 
 // 判断当前项目是文本类还是图像/多模态类
 const isImageProject = computed(() => {
@@ -255,3 +274,55 @@ const copyText = async () => {
   }
 };
 </script>
+
+<style scoped>
+/* 分享引导浮层 */
+.share-guide-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(17, 14, 36, 0.9);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 2rem;
+  box-sizing: border-box;
+  color: #fff;
+  cursor: pointer;
+}
+
+.share-guide-arrow {
+  font-size: 3rem;
+  color: var(--primary-color);
+  animation: bounce 1s infinite alternate;
+  margin-right: 1.5rem;
+}
+
+.share-guide-content {
+  text-align: center;
+  width: 100%;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.share-guide-content p {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.share-guide-sub {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 1rem !important;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+</style>
