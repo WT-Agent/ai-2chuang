@@ -1,35 +1,34 @@
 <div align="center">
 
-# [网腾无限AI 文案二创 ]
+# [网腾无限AI - 文案二创]
 
-**[一个让全球顶尖大佬帮你创造文案的project，基于 Vue 3 + Vite + Vanilla CSS 构建的静态 AI 的产品]**
+**[一个基于 Vue 3 + Vite + Vanilla CSS 构建的极简 AI 微应用，具备深色玻璃拟态自适应交互与微信端 H5 体验]**
 
-[Vue3] · [TypeScript] · [Vite] · [Node.js] · [开源协议 MIT]
+[Vue 3] · [TypeScript] · [Vite] · [Vanilla CSS] · [开源协议 MIT]
 
 [![GitHub stars](https://img.shields.io/github/stars/WT-Agent/ai-2chuang?style=social)](https://github.com/WT-Agent/ai-2chuang)
 [![GitHub license](https://img.shields.io/github/license/WT-Agent/ai-2chuang)](https://github.com/WT-Agent/ai-2chuang/blob/main/LICENSE)
 
-[🚀 在线演示](#-在线演示) · [📖 使用文档](#-快速启动) · [💬 参与贡献](#-参与贡献) · [☕ 支持一下](#-支持一下)
+[在线演示](#在线演示) · [快速启动](#快速启动) · [参与贡献](#参与贡献) · [支持一下](#支持一下)
 
 </div>
 
 ## 关于我们
 
-团队成员大多来自C9等顶尖学府并在字节、腾讯、阿里的校友，研发的AI产品。
+团队成员均来自 C9 等顶尖学府，在字节、腾讯、阿里的工程师组成，全职创业研发开源 AI 应用产品，让所有人感受 AI 的魅力。
 
-全职创业做开源项目，想让所有人感受AI的魅力。
-
-本项目旨在一次性以马斯克、比尔盖茨、扎克伯格、贝索斯、乔布斯、柏拉图、爱因斯坦、特斯拉、秦始皇的思维为你修改原始文案。
+本项目是一项一次性以马斯克、比尔盖茨、扎克伯格、贝索斯、乔布斯、柏拉图、爱因斯坦、特斯拉、秦始皇等 9 位巨擘思维进行文案改写的 AI 微应用，内置了毛玻璃深色主题样式系统、移动端与 PC 端自适应响应式框架、API 中转代理配置与流量裂变逻辑。
 
 **我们不搞概念，不卖课，只写能跑起来的代码。**
 
-欢迎Star、Fork、提Issue，一起让这个项目变得更好用。
+欢迎 Star、Fork、提 Issue，一起让这个项目变得更好用。
 
 核心特性：
-- 极简交互：提供毛玻璃质感的深色玻璃拟态自适应 Web 界面，高度适配移动端 H5 体验。
-- 一键部署：纯静态前端结构，支持零成本部署于 Vercel、GitHub Pages 或 CDN/OSS/COS 静态托管服务.
-- 开发代理：本地开发支持使用个人 API 密钥发起代理请求，密钥由 Vite 服务器中转，无需担心前端泄露。
-- 欢迎分享获取更多试用点数
+- **极简自适应交互**：提供毛玻璃质感的深色玻璃拟态自适应 Web 界面，高度适配移动端 H5 微信浏览器与 PC 体验。
+- **一键零成本部署**：纯静态前端结构，支持零成本部署于 Vercel、GitHub Pages 或 CDN/OSS 静态托管服务。
+- **安全开发代理**：本地开发支持使用个人 API 密钥发起代理请求，密钥由 Vite 服务器中转，无需担心前端泄露。
+- **裂变解锁与留存**：内置微信朋友圈扫码分享拦截与额度重置机制，提升流量转化与留存。
+- **演示案例与分享卡片**：内置 100 条二创精彩演示样例，并支持一键卡片化截图分享。
 
 ## 快速启动
 
@@ -66,28 +65,39 @@ pnpm build
 ```
 打包后生成的 `dist` 目录即为纯静态网页资源，可直接上传部署。
 
-### 6. 部署至 GitHub Pages
+## 脚手架集成说明
 
-由于本项目是纯静态前端应用，您可以将其零成本部署在 GitHub Pages 上：
+本模板由私有总控仓库 `ai.wuxian.xyz` 中的 `@wuxian/cli` 脚手架统一管理，支持以下批量运维操作：
 
-1. **配置基础路径 (Base Path)**：
-   在打包部署到非根域名（例如 `https://<your-username>.github.io/ai-2chuang/`）时，需确保 `vite.config.ts` 中的 `base` 路径配置正确。在 `vite.config.ts` 中可将 `base` 设定为 `process.env.NODE_ENV === 'production' ? '/ai-2chuang/' : '/'` 或 `./`。
-2. **构建静态文件**：
-   运行以下命令生成打包文件：
-   ```bash
-   pnpm build
-   ```
-   打包产物将输出在 `dist` 目录下。
-3. **推送到分支部署**：
-   将 `dist` 目录下的内容推送到您仓库的 `gh-pages` 分支，或在仓库的 **Settings -> Pages** 中将源分支设置为 `gh-pages`。也可以使用第三方的部署工具（例如 `gh-pages` npm 包）：
-   ```bash
-   # 安装部署工具
-   pnpm add -D gh-pages
-   # 执行部署
-   npx gh-pages -d dist
-   ```
-4. **使用 GitHub Actions 自动部署**（推荐）：
-   在项目根目录创建 `.github/workflows/deploy.yml` 工作流文件，配置在每次向 `main` 分支推送代码时自动构建并部署至 GitHub Pages 分支。
+### 初始化或更新单个子项目
+
+```bash
+node bin/cli.js ai-2chuang
+```
+
+脚手架将自动：
+1. 读取子仓库的 `README.md` 首行作为 Prompt 主题。
+2. 注入 Vue 3 静态页面结构及标准配置文件。
+3. 保留原有的 `.git` 配置与 `README.md`，不覆盖个性化内容。
+
+### 批量同步所有子项目
+
+```bash
+node bin/cli.js all
+```
+
+将模板的最新变更（如 SSO 逻辑、额度控制）一键同步至全部 31 个子项目。
+
+### Agent 配置维护接口
+
+```bash
+# 读取子项目配置
+node bin/cli.js get ai-2chuang
+
+# 写入/更新配置（支持热更新 prompt、model、title、temperature 等）
+node bin/cli.js set ai-2chuang prompt "你是一名文案二创大师..."
+node bin/cli.js set ai-2chuang model deepseek-chat
+```
 
 ## 联系方式
 
