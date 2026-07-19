@@ -148,15 +148,15 @@
           <p>如果您在使用过程中遇到任何问题，或有合作意向，可以通过以下方式联系我们：</p>
           <div class="contact-qr-container">
             <div class="contact-qr-card">
-              <img :src="weixinImg" alt="微信客服" class="contact-qr-img" />
-              <span class="contact-qr-label">微信客服</span>
+              <img :src="weixinImg" alt="微信联系" class="contact-qr-img" />
+              <span class="contact-qr-label">微信联系</span>
             </div>
             <div class="contact-qr-card">
-              <img :src="dingtalkImg" alt="钉钉交流群" class="contact-qr-img" />
-              <span class="contact-qr-label">钉钉交流群</span>
+              <img :src="dingtalkImg" alt="钉钉交流" class="contact-qr-img" />
+              <span class="contact-qr-label">钉钉交流</span>
             </div>
           </div>
-          <p class="contact-email">支持反馈邮箱: <span style="color: var(--primary-color);">us@wuxian.xyz</span></p>
+          <p class="contact-email">反馈邮箱: <span style="color: var(--primary-color);">us@wuxian.xyz</span></p>
         </div>
         <button class="modal-btn" @click="showContact = false">关闭</button>
       </div>
