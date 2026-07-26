@@ -1,49 +1,30 @@
 <template>
   <div class="app-container">
-    <!-- 顶部生成成功浮动 Toast -->
-    <transition name="fade">
-      <div v-if="showSuccessToast" class="top-success-toast">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-        <span>二创文案生成成功！已由 9 位巨擘重新演绎</span>
-      </div>
-    </transition>
-
-    <!-- 右上角常驻分享按钮 -->
-    <button class="floating-share-btn" @click="showShareGuide = true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="share-icon">
-        <circle cx="18" cy="5" r="3"></circle>
-        <circle cx="6" cy="12" r="3"></circle>
-        <circle cx="18" cy="19" r="3"></circle>
-        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-      </svg>
-      <span>分享</span>
-    </button>
-
-    <!-- 顶部 App Header (已移除未登录额度提示栏) -->
     <header>
+      <div class="user-status-bar" style="margin-bottom: 0.75rem; font-size: 0.8rem; text-align: center;">
+        <span v-if="isLoggedIn" class="status-badge logged-in" style="background: rgba(192, 132, 252, 0.15); color: #c084fc; padding: 4px 12px; border-radius: 12px; border: 1px solid rgba(192, 132, 252, 0.3);">
+          已登录 (每日 15 次额度 · 今日已用: {{ authUsesCount }}/15)
+        </span>
+      </div>
       <h1>{{ appTitle }}</h1>
-      <p>智能 AI 体验引擎 · 9 位巨擘思维重塑爆款文案</p>
+      <p>智能 AI 实战引擎 · 解决高效生产力需求</p>
     </header>
 
-    <!-- 活跃动态与使用人数轮播 -->
+    <!-- 活跃动态 -->
     <UserTicker />
 
-    <!-- 核心输入与生成卡片 (模块一：一键体验) -->
-    <main class="glass-card input-group">
+    <!-- 核心卡片 -->
+    <main ref="inputCardRef" class="glass-card input-group">
       <div class="selector-group">
-        <label class="selector-label">输入您要改写的原始文案或要求</label>
+        <label class="selector-label">输入您要生成的内容或要求</label>
         <textarea 
           v-model="userInput" 
-          placeholder="比如：今天工作太累了，感觉快坚持不下去了..."
-          rows="4"
+          placeholder="比如：帮我写一段表达工作辛苦但充满希望的总结..."
         ></textarea>
       </div>
 
       <div class="selector-group">
-        <label class="selector-label">选择生成风格倾向</label>
+        <label class="selector-label">选择生成风格</label>
         <div class="style-selector">
           <button 
             v-for="style in styleOptions" 
@@ -62,28 +43,22 @@
         :disabled="loading || !userInput.trim()"
         @click="handleGenerate"
       >
-        {{ loading ? '正在由 9 位巨擘联合创作中...' : '开始一键二创改写' }}
+        {{ loading ? '正在飞速生成中...' : '开始一键生成' }}
       </button>
 
       <!-- 异常提示 -->
-      <div v-if="errorMsg" class="error-banner">
+      <div v-if="errorMsg" style="color: var(--accent-color); font-size: 0.85rem; text-align: center; margin-top: 0.5rem;">
         {{ errorMsg }}
       </div>
     </main>
 
-    <!-- 生成结果卡片 (模块二：内容产出与分享) -->
-    <section v-if="result || loading" class="glass-card result-section">
+    <!-- 生成结果卡片 -->
+    <section v-if="result || loading" class="glass-card">
       <div class="result-header">
-        <div class="result-title-group">
-          <span class="result-title">9 位巨擘二创改写结果</span>
-          <span v-if="result" class="success-badge">生成成功</span>
-        </div>
+        <span class="result-title">生成结果</span>
         <div class="button-actions">
           <button v-if="result && !isImageProject" class="icon-btn" @click="copyText">
             {{ copied ? '已复制' : '复制文案' }}
-          </button>
-          <button v-if="result" class="icon-btn highlight" @click="showShareCard = true">
-            生成分享卡片
           </button>
           <a v-if="result && isImageProject" :href="result" target="_blank" download class="icon-btn" style="text-decoration: none;">
             查看原图
@@ -96,7 +71,6 @@
         <div class="skeleton-line" style="width: 80%"></div>
         <div class="skeleton-line" style="width: 95%"></div>
         <div class="skeleton-line" style="width: 60%"></div>
-        <div class="skeleton-line" style="width: 75%"></div>
       </div>
 
       <!-- 渲染结果 -->
@@ -106,14 +80,21 @@
       </div>
     </section>
 
-    <!-- 演示案例区组件 (模块三：100 条二创样例展示) -->
-    <DemoShowcase @use-sample="handleUseSample" />
+    <!-- PC端 Nomads 案例与模版展示 -->
+    <NomadsShowcase
+      :app-title="appTitle"
+      :is-image="isImageProject"
+      @apply-template="handleApplyTemplate"
+    />
 
     <!-- 底部隐私与服务条款链接 -->
     <footer class="footer-links">
       <button class="footer-link-btn" @click="showPrivacy = true">Privacy Policy</button>
       <button class="footer-link-btn" @click="showTerms = true">Terms of Service</button>
       <button class="footer-link-btn" @click="showContact = true">Contact Us</button>
+      <a href="https://api.wuxian.xyz/sign-up?aff=OyRY" target="_blank" rel="noopener noreferrer" class="footer-link-btn">API 平台</a>
+      <a href="https://www.kutuyun.com/aff/IPJKCKWF" target="_blank" rel="noopener noreferrer" class="footer-link-btn">酷兔云</a>
+      <a href="https://bandwagonhost.com/aff.php?aff=48115" target="_blank" rel="noopener noreferrer" class="footer-link-btn">搬瓦工</a>
     </footer>
 
     <!-- 隐私政策弹窗 -->
@@ -140,7 +121,7 @@
       </div>
     </div>
 
-    <!-- 联系我们弹窗 (自适应高度 + weixin.png & dingtalk.png 展示) -->
+    <!-- 联系我们弹窗 -->
     <div v-if="showContact" class="modal-overlay" @click.self="showContact = false">
       <div class="modal-content contact-modal-content">
         <h3>Contact Us</h3>
@@ -148,12 +129,12 @@
           <p>如果您在使用过程中遇到任何问题，或有合作意向，可以通过以下方式联系我们：</p>
           <div class="contact-qr-container">
             <div class="contact-qr-card">
-              <img :src="weixinImg" alt="微信联系" class="contact-qr-img" />
-              <span class="contact-qr-label">微信联系</span>
+              <img :src="weixinImg" alt="微信交流" class="contact-qr-img" />
+              <span class="contact-qr-label">微信交流</span>
             </div>
             <div class="contact-qr-card">
-              <img :src="dingtalkImg" alt="钉钉交流" class="contact-qr-img" />
-              <span class="contact-qr-label">钉钉交流</span>
+              <img :src="dingtalkImg" alt="钉钉联系" class="contact-qr-img" />
+              <span class="contact-qr-label">钉钉联系</span>
             </div>
           </div>
           <p class="contact-email">反馈邮箱: <span style="color: var(--primary-color);">us@wuxian.xyz</span></p>
@@ -162,30 +143,12 @@
       </div>
     </div>
 
-    <!-- 裂变拦截弹窗 (模块四：裂变机制) -->
+    <!-- 裂变拦截弹窗 -->
     <FissionModal 
       :visible="showFission" 
       :wechat-id="wechatId"
       @unlocked="handleUnlocked"
     />
-
-    <!-- 分享卡片弹窗 (模块二扩展) -->
-    <ShareCardModal
-      :visible="showShareCard"
-      :content="result"
-      :wechat-id="wechatId"
-      @close="showShareCard = false"
-    />
-
-    <!-- 微信 H5 分享引导浮层 -->
-    <div v-if="showShareGuide" class="share-guide-overlay" @click="handleShareClose">
-      <div class="share-guide-arrow">↗</div>
-      <div class="share-guide-content">
-        <p>点击右上角菜单 <strong>•••</strong></p>
-        <p>选择 <strong>「分享到朋友圈」</strong></p>
-        <p class="share-guide-sub">分享这款高效率的 AI 智能微应用</p>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -193,34 +156,28 @@
 import { ref, computed } from 'vue';
 import UserTicker from './components/UserTicker.vue';
 import FissionModal from './components/FissionModal.vue';
-import DemoShowcase from './components/DemoShowcase.vue';
-import ShareCardModal from './components/ShareCardModal.vue';
+import NomadsShowcase from './components/NomadsShowcase.vue';
 import appConfig from './config.json';
-const weixinImg = 'https://ai.wuxian.xyz/assets/weixin.png';
-const dingtalkImg = 'https://ai.wuxian.xyz/assets/dingtalk.png';
+import weixinImg from '../asset/weixin.png';
+import dingtalkImg from '../asset/dingtalk.png';
 
-const appTitle = ref(appConfig.title || '网腾无限AI 文案二创');
+// 读取动态配置文件配置
+const appTitle = ref(appConfig.title || 'AI微应用');
 const wechatId = ref(appConfig.wechatId || 'ai_wuxian_xyz');
 const promptTopic = ref(appConfig.promptTopic || '');
 
+const inputCardRef = ref<HTMLElement | null>(null);
 const userInput = ref('');
 const loading = ref(false);
 const errorMsg = ref('');
 const result = ref('');
 const copied = ref(false);
-const showSuccessToast = ref(false);
 const showFission = ref(false);
 const showPrivacy = ref(false);
 const showTerms = ref(false);
 const showContact = ref(false);
-const showShareGuide = ref(false);
-const showShareCard = ref(false);
 
-const handleShareClose = () => {
-  showShareGuide.value = false;
-  localStorage.setItem('shared_fission', 'true');
-};
-
+// 解析 Cookie 辅助函数
 const getCookie = (name: string): string | null => {
   const nameEQ = name + "=";
   const ca = document.cookie.split(';');
@@ -232,14 +189,17 @@ const getCookie = (name: string): string | null => {
   return null;
 };
 
+// SSO 用户状态
 const userToken = ref(getCookie('wuxian_session'));
 const isLoggedIn = computed(() => !!userToken.value);
 const authUsesCount = ref(parseInt(localStorage.getItem('auth_uses') || '0', 10));
 
+// 判断当前项目是文本类还是图像/多模态类
 const isImageProject = computed(() => {
   return appConfig.type === 'image';
 });
 
+// 根据生成类别提供不同的风格预设
 const styleOptions = computed(() => {
   if (isImageProject.value) {
     return [
@@ -250,16 +210,17 @@ const styleOptions = computed(() => {
     ];
   } else {
     return [
-      { label: '9位巨擘全写', value: '马斯克、比尔盖茨、扎克伯格、贝索斯、乔布斯、柏拉图、爱因斯坦、特斯拉、秦始皇' },
+      { label: '专业干练', value: '专业干练，结果导向' },
       { label: '高情商说辞', value: '高情商，委婉，有情调' },
-      { label: '互联网黑话', value: '互联网大厂风格，专业，赋能' },
-      { label: '情绪发疯', value: '幽默狂野，戏剧化，发疯文学' },
+      { label: '幽默风趣', value: '幽默风趣，形象生动' },
+      { label: '严谨学术', value: '严谨学术，条理清晰' },
     ];
   }
 });
 
 const activeStyle = ref(styleOptions.value[0].value);
 
+// 判断是否达到免费次数上限
 const isLimitReached = computed(() => {
   if (isLoggedIn.value) {
     return authUsesCount.value >= 15;
@@ -269,16 +230,10 @@ const isLimitReached = computed(() => {
   return uses >= 3 && !shared;
 });
 
+// 获取 API 请求端点
 const apiEndpoint = import.meta.env.DEV
   ? '/api/local/generate'
   : (import.meta.env.VITE_API_ENDPOINT || 'https://api.wuxian.xyz/api/v1/generate');
-
-const triggerSuccessToast = () => {
-  showSuccessToast.value = true;
-  setTimeout(() => {
-    showSuccessToast.value = false;
-  }, 3000);
-};
 
 const handleGenerate = async () => {
   if (isLimitReached.value) {
@@ -309,7 +264,6 @@ const handleGenerate = async () => {
       errorMsg.value = data.error;
     } else {
       result.value = data.result;
-      triggerSuccessToast();
       
       if (isLoggedIn.value) {
         const nextAuthUses = authUsesCount.value + 1;
@@ -327,9 +281,14 @@ const handleGenerate = async () => {
   }
 };
 
-const handleUseSample = (sampleText: string) => {
-  userInput.value = sampleText;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+const handleApplyTemplate = (payload: { prompt: string; style?: string }) => {
+  userInput.value = payload.prompt;
+  if (payload.style) {
+    activeStyle.value = payload.style;
+  }
+  if (inputCardRef.value) {
+    inputCardRef.value.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 };
 
 const handleUnlocked = () => {

@@ -2,7 +2,7 @@
 
 # [网腾无限AI - 文案二创]
 
-**[一个基于 Vue 3 + Vite + Vanilla CSS 构建的极简 AI 微应用，具备深色玻璃拟态自适应交互与微信端 H5 体验]**
+**[一个基于 Vue 3 + Vite + Vanilla CSS 构建的 网腾无限AI 文案二创 微应用，具备深色玻璃拟态自适应交互与微信端 H5 体验]**
 
 [Vue 3] · [TypeScript] · [Vite] · [Vanilla CSS] · [开源协议 MIT]
 
